@@ -15,3 +15,5 @@ data/vector_db/*
 !data/vector_db/.gitkeep
 *.sqlite3
 .DS_Store
+
+*.pyc
