@@ -1,0 +1,4 @@
+# Settings behind every number in the README.
+seed: 0
+embedder: sentence-transformers/all-MiniLM-L6-v2
+max_tokens: 256

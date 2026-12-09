@@ -1,0 +1,128 @@
+{
+ "fingerprint": "51aba7f9946c",
+ "dimension": 384,
+ "k": 10,
+ "records": [
+  {
+   "n": 5000,
+   "ef_search": 50,
+   "recall": 1.0,
+   "distance_computations": 553.55,
+   "flat_latency_ms_mean": 0.35837207920849323,
+   "build_s_cumulative": 32.690266910009086,
+   "memory_mb": 8.064884,
+   "latency_ms_mean": 2.135369140887633,
+   "latency_ms_p50": 2.061453997157514,
+   "latency_ms_p95": 2.80405186349526
+  },
+  {
+   "n": 5000,
+   "ef_search": 200,
+   "recall": 1.0,
+   "distance_computations": 1775.08,
+   "flat_latency_ms_mean": 0.35837207920849323,
+   "build_s_cumulative": 32.690266910009086,
+   "memory_mb": 8.064884,
+   "latency_ms_mean": 7.240766276372597,
+   "latency_ms_p50": 7.147071999497712,
+   "latency_ms_p95": 8.388641360215841
+  },
+  {
+   "n": 10000,
+   "ef_search": 50,
+   "recall": 1.0,
+   "distance_computations": 402.285,
+   "flat_latency_ms_mean": 0.7740796869620681,
+   "build_s_cumulative": 68.91469939798117,
+   "memory_mb": 16.068088,
+   "latency_ms_mean": 1.9848991523031145,
+   "latency_ms_p50": 1.8985818605870008,
+   "latency_ms_p95": 2.540254034101962
+  },
+  {
+   "n": 10000,
+   "ef_search": 200,
+   "recall": 1.0,
+   "distance_computations": 1522.245,
+   "flat_latency_ms_mean": 0.7740796869620681,
+   "build_s_cumulative": 68.91469939798117,
+   "memory_mb": 16.068088,
+   "latency_ms_mean": 6.885944241657853,
+   "latency_ms_p50": 6.693927454762161,
+   "latency_ms_p95": 8.195435430388898
+  },
+  {
+   "n": 25000,
+   "ef_search": 50,
+   "recall": 0.9995,
+   "distance_computations": 339.51,
+   "flat_latency_ms_mean": 1.8247285613324493,
+   "build_s_cumulative": 162.7142923218198,
+   "memory_mb": 40.029732,
+   "latency_ms_mean": 1.758555987617001,
+   "latency_ms_p50": 1.6922494396567345,
+   "latency_ms_p95": 2.2288279957138
+  },
+  {
+   "n": 25000,
+   "ef_search": 200,
+   "recall": 0.9995,
+   "distance_computations": 977.66,
+   "flat_latency_ms_mean": 1.8247285613324493,
+   "build_s_cumulative": 162.7142923218198,
+   "memory_mb": 40.029732,
+   "latency_ms_mean": 5.639700376195833,
+   "latency_ms_p50": 5.515269935131073,
+   "latency_ms_p95": 6.944006320554762
+  },
+  {
+   "n": 50000,
+   "ef_search": 50,
+   "recall": 0.9975,
+   "distance_computations": 377.58,
+   "flat_latency_ms_mean": 3.3970386628061533,
+   "build_s_cumulative": 301.7133537698537,
+   "memory_mb": 80.122728,
+   "latency_ms_mean": 1.914806611603126,
+   "latency_ms_p50": 1.8165725050494075,
+   "latency_ms_p95": 2.4855019408278154
+  },
+  {
+   "n": 50000,
+   "ef_search": 200,
+   "recall": 1.0,
+   "distance_computations": 535.845,
+   "flat_latency_ms_mean": 3.3970386628061533,
+   "build_s_cumulative": 301.7133537698537,
+   "memory_mb": 80.122728,
+   "latency_ms_mean": 4.201005137292668,
+   "latency_ms_p50": 4.0719505632296205,
+   "latency_ms_p95": 5.015749286394564
+  },
+  {
+   "n": 100000,
+   "ef_search": 50,
+   "recall": 0.9875,
+   "distance_computations": 529.475,
+   "flat_latency_ms_mean": 7.8020235791336745,
+   "build_s_cumulative": 598.5943549217191,
+   "memory_mb": 160.72236,
+   "latency_ms_mean": 2.099572152364999,
+   "latency_ms_p50": 2.0119473338127136,
+   "latency_ms_p95": 2.6404446572996667
+  },
+  {
+   "n": 100000,
+   "ef_search": 200,
+   "recall": 1.0,
+   "distance_computations": 667.81,
+   "flat_latency_ms_mean": 7.8020235791336745,
+   "build_s_cumulative": 598.5943549217191,
+   "memory_mb": 160.72236,
+   "latency_ms_mean": 4.766346722608432,
+   "latency_ms_p50": 4.675610107369721,
+   "latency_ms_p95": 5.7504587690345925
+  }
+ ],
+ "minutes": 10.4
+}

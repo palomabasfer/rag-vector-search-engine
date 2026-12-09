@@ -1,0 +1,12 @@
+# Fast end-to-end check on synthetic data and LSA embeddings. The numbers mean nothing.
+results_dir: results/smoke
+data_dir: data/smoke
+ann_queries: 50
+hnsw_m: [8]
+hnsw_ef_search: [10, 40]
+ivf_probes: [1, 4]
+scaling_sizes: [500, 1000]
+scaling_dimension: 32
+scaling_ef_search: [20]
+scaling_queries: 20
+n_bootstrap: 100

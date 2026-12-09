@@ -1,45 +1,40 @@
-import pytest
-from src.chunking.splitter import RecursiveTextSplitter
-from src.vector_store.store import VectorStore
-from src.rag.orchestrator import RAGPipeline
-from src.evaluation.rag_eval import RAGEvaluator
+from rag_vector_engine.data import TOPICS, topic_corpus
+from rag_vector_engine.rag import RAGPipeline
+from rag_vector_engine.text import LSAEmbedder
 
 
-def test_text_splitter():
-    splitter = RecursiveTextSplitter(chunk_size=100, chunk_overlap=20)
-    sample_text = "Python is an interpreted high-level general-purpose programming language. Python design philosophy emphasizes code readability with its notable use of significant indentation. Its language constructs and object-oriented approach aim to help programmers write clear logical code for small and large scale projects."
-    chunks = splitter.split_text(sample_text, source_doc="python_info.txt")
-    assert len(chunks) > 0
-    assert chunks[0].source_doc == "python_info.txt"
+def build():
+    texts, topic = topic_corpus(per_topic=20)
+    embedder = LSAEmbedder(8).fit(texts)
+    pipeline = RAGPipeline(embedder, max_words=10, overlap_words=2, M=6, ef_construction=40)
+    pipeline.add_documents(texts, [f"doc {i}" for i in range(len(texts))])
+    return pipeline, topic
 
 
-def test_vector_store_search():
-    splitter = RecursiveTextSplitter(chunk_size=100, chunk_overlap=20)
-    doc1 = "PyTorch is an open source machine learning library based on the Torch library used for computer vision and natural language processing."
-    doc2 = "PostgreSQL is a powerful open source object-relational database system with over 30 years of active development."
-
-    chunks = splitter.split_text(doc1, "torch.txt") + splitter.split_text(doc2, "postgres.txt")
-
-    vstore = VectorStore()
-    vstore.add_chunks(chunks)
-
-    results = vstore.similarity_search("neural networks PyTorch machine learning", top_k=1)
-    assert len(results) == 1
-    assert results[0][0].source_doc == "torch.txt"
+def test_question_returns_cited_passages_from_the_right_topic():
+    pipeline, topic = build()
+    answer = pipeline.ask("graph neighbour search index", k=4)
+    assert 0 < len(answer.passages) <= 4
+    assert all(topic[p.document] == 1 for p in answer.passages)
+    assert len({p.document for p in answer.passages}) == len(answer.passages)
+    assert "[1]" in answer.extract and answer.notes["mode"] == "extractive"
 
 
-def test_rag_pipeline_and_evaluator():
-    pipeline = RAGPipeline(chunk_size=150, chunk_overlap=30)
-    pipeline.ingest_document(
-        "Generative AI models and RAG architectures combine document retrieval with large language models to provide grounded answers.",
-        source_name="rag_overview.txt"
-    )
+def test_passages_point_back_into_the_source_text():
+    pipeline, _ = build()
+    for passage in pipeline.ask(TOPICS[0]).passages:
+        assert passage.start < passage.end
+        assert passage.best_sentence in passage.text
 
-    output = pipeline.query("How do RAG architectures provide answers?")
-    assert "prompt_payload" in output
-    assert len(output["retrieved_chunks"]) > 0
 
-    evaluator = RAGEvaluator()
-    eval_metrics = evaluator.evaluate_rag_run(output)
-    assert eval_metrics["context_precision"] >= 0.0
-    assert eval_metrics["num_retrieved_chunks"] > 0
+def test_a_saved_graph_can_be_reattached(tmp_path):
+    from rag_vector_engine.index import HNSWIndex
+
+    pipeline, _ = build()
+    pipeline.hnsw.save(tmp_path / "g.npz")
+    texts, topic = topic_corpus(per_topic=20)
+    again = RAGPipeline(pipeline.embedder, max_words=10, overlap_words=2, M=6, ef_construction=40)
+    again.add_documents(texts, graph=HNSWIndex.load(tmp_path / "g.npz"))
+    first = pipeline.ask("graph neighbour search index", k=3)
+    second = again.ask("graph neighbour search index", k=3)
+    assert [p.document for p in first.passages] == [p.document for p in second.passages]

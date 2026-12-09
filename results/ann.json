@@ -1,0 +1,915 @@
+{
+ "fingerprint": "51aba7f9946c",
+ "k": 10,
+ "records": [
+  {
+   "dataset": "scifact",
+   "n": 5183,
+   "dim": 384,
+   "method": "flat",
+   "params": {},
+   "recall": 1.0,
+   "distance_computations": 5183,
+   "memory_mb": 7.961088,
+   "build_s": 0.0,
+   "latency_ms_mean": 0.37560434934372705,
+   "latency_ms_p50": 0.3367385361343622,
+   "latency_ms_p95": 0.6066942703910173
+  },
+  {
+   "dataset": "scifact",
+   "n": 5183,
+   "dim": 384,
+   "method": "ivf",
+   "params": {
+    "n_lists": 287,
+    "n_probe": 1
+   },
+   "recall": 0.4173333333333333,
+   "distance_computations": 309.0966666666667,
+   "memory_mb": 8.443384,
+   "build_s": 0.28383698081597686,
+   "latency_ms_mean": 0.11447864196573694,
+   "latency_ms_p50": 0.10316353291273117,
+   "latency_ms_p95": 0.18272068118676543
+  },
+  {
+   "dataset": "scifact",
+   "n": 5183,
+   "dim": 384,
+   "method": "ivf",
+   "params": {
+    "n_lists": 287,
+    "n_probe": 2
+   },
+   "recall": 0.5716666666666667,
+   "distance_computations": 330.33,
+   "memory_mb": 8.443384,
+   "build_s": 0.28383698081597686,
+   "latency_ms_mean": 0.12557117734104395,
+   "latency_ms_p50": 0.11496338993310928,
+   "latency_ms_p95": 0.2015517791733146
+  },
+  {
+   "dataset": "scifact",
+   "n": 5183,
+   "dim": 384,
+   "method": "ivf",
+   "params": {
+    "n_lists": 287,
+    "n_probe": 4
+   },
+   "recall": 0.7056666666666667,
+   "distance_computations": 373.6566666666667,
+   "memory_mb": 8.443384,
+   "build_s": 0.28383698081597686,
+   "latency_ms_mean": 0.14955533590788642,
+   "latency_ms_p50": 0.1355963759124279,
+   "latency_ms_p95": 0.2292899298481644
+  },
+  {
+   "dataset": "scifact",
+   "n": 5183,
+   "dim": 384,
+   "method": "ivf",
+   "params": {
+    "n_lists": 287,
+    "n_probe": 8
+   },
+   "recall": 0.8133333333333334,
+   "distance_computations": 454.99,
+   "memory_mb": 8.443384,
+   "build_s": 0.28383698081597686,
+   "latency_ms_mean": 0.19284117656449476,
+   "latency_ms_p50": 0.17706549260765314,
+   "latency_ms_p95": 0.28696603840216994
+  },
+  {
+   "dataset": "scifact",
+   "n": 5183,
+   "dim": 384,
+   "method": "ivf",
+   "params": {
+    "n_lists": 287,
+    "n_probe": 16
+   },
+   "recall": 0.895,
+   "distance_computations": 619.0933333333334,
+   "memory_mb": 8.443384,
+   "build_s": 0.28383698081597686,
+   "latency_ms_mean": 0.2526053149874012,
+   "latency_ms_p50": 0.23471598979085684,
+   "latency_ms_p95": 0.3693860373459757
+  },
+  {
+   "dataset": "scifact",
+   "n": 5183,
+   "dim": 384,
+   "method": "ivf",
+   "params": {
+    "n_lists": 287,
+    "n_probe": 32
+   },
+   "recall": 0.9456666666666667,
+   "distance_computations": 939.9233333333333,
+   "memory_mb": 8.443384,
+   "build_s": 0.28383698081597686,
+   "latency_ms_mean": 0.42153975227847695,
+   "latency_ms_p50": 0.3560679033398628,
+   "latency_ms_p95": 0.763892533723265
+  },
+  {
+   "dataset": "scifact",
+   "n": 5183,
+   "dim": 384,
+   "method": "hnsw",
+   "params": {
+    "M": 8,
+    "ef_construction": 100,
+    "ef_search": 10
+   },
+   "recall": 0.8260000000000001,
+   "distance_computations": 152.39333333333335,
+   "memory_mb": 8.219048,
+   "build_s": 21.205715516814962,
+   "latency_ms_mean": 0.580367206906279,
+   "latency_ms_p50": 0.5540939746424556,
+   "latency_ms_p95": 0.8236480876803398
+  },
+  {
+   "dataset": "scifact",
+   "n": 5183,
+   "dim": 384,
+   "method": "hnsw",
+   "params": {
+    "M": 8,
+    "ef_construction": 100,
+    "ef_search": 20
+   },
+   "recall": 0.9076666666666667,
+   "distance_computations": 222.78666666666666,
+   "memory_mb": 8.219048,
+   "build_s": 21.205715516814962,
+   "latency_ms_mean": 0.8361305940585831,
+   "latency_ms_p50": 0.798484543338418,
+   "latency_ms_p95": 1.0928120464086533
+  },
+  {
+   "dataset": "scifact",
+   "n": 5183,
+   "dim": 384,
+   "method": "hnsw",
+   "params": {
+    "M": 8,
+    "ef_construction": 100,
+    "ef_search": 40
+   },
+   "recall": 0.9586666666666668,
+   "distance_computations": 352.81333333333333,
+   "memory_mb": 8.219048,
+   "build_s": 21.205715516814962,
+   "latency_ms_mean": 1.3437747575032215,
+   "latency_ms_p50": 1.2858154950663447,
+   "latency_ms_p95": 1.7298890859819949
+  },
+  {
+   "dataset": "scifact",
+   "n": 5183,
+   "dim": 384,
+   "method": "hnsw",
+   "params": {
+    "M": 8,
+    "ef_construction": 100,
+    "ef_search": 80
+   },
+   "recall": 0.9870000000000001,
+   "distance_computations": 587.7033333333334,
+   "memory_mb": 8.219048,
+   "build_s": 21.205715516814962,
+   "latency_ms_mean": 2.3357063943209746,
+   "latency_ms_p50": 2.272043493576348,
+   "latency_ms_p95": 2.7908964664675295
+  },
+  {
+   "dataset": "scifact",
+   "n": 5183,
+   "dim": 384,
+   "method": "hnsw",
+   "params": {
+    "M": 8,
+    "ef_construction": 100,
+    "ef_search": 160
+   },
+   "recall": 0.9956666666666666,
+   "distance_computations": 981.29,
+   "memory_mb": 8.219048,
+   "build_s": 21.205715516814962,
+   "latency_ms_mean": 4.328629188239574,
+   "latency_ms_p50": 4.261991940438747,
+   "latency_ms_p95": 4.929767921566963
+  },
+  {
+   "dataset": "scifact",
+   "n": 5183,
+   "dim": 384,
+   "method": "hnsw",
+   "params": {
+    "M": 8,
+    "ef_construction": 100,
+    "ef_search": 320
+   },
+   "recall": 0.9990000000000001,
+   "distance_computations": 1611.1833333333334,
+   "memory_mb": 8.219048,
+   "build_s": 21.205715516814962,
+   "latency_ms_mean": 8.187246077383557,
+   "latency_ms_p50": 8.164308033883572,
+   "latency_ms_p95": 9.01349572231993
+  },
+  {
+   "dataset": "scifact",
+   "n": 5183,
+   "dim": 384,
+   "method": "hnsw",
+   "params": {
+    "M": 16,
+    "ef_construction": 100,
+    "ef_search": 10
+   },
+   "recall": 0.8923333333333335,
+   "distance_computations": 223.68,
+   "memory_mb": 8.357636,
+   "build_s": 31.601673951838166,
+   "latency_ms_mean": 0.760275183711201,
+   "latency_ms_p50": 0.7347898790612817,
+   "latency_ms_p95": 1.0600308189168572
+  },
+  {
+   "dataset": "scifact",
+   "n": 5183,
+   "dim": 384,
+   "method": "hnsw",
+   "params": {
+    "M": 16,
+    "ef_construction": 100,
+    "ef_search": 20
+   },
+   "recall": 0.9520000000000001,
+   "distance_computations": 335.61333333333334,
+   "memory_mb": 8.357636,
+   "build_s": 31.601673951838166,
+   "latency_ms_mean": 1.1726330251743395,
+   "latency_ms_p50": 1.1239759624004364,
+   "latency_ms_p95": 1.6152595984749496
+  },
+  {
+   "dataset": "scifact",
+   "n": 5183,
+   "dim": 384,
+   "method": "hnsw",
+   "params": {
+    "M": 16,
+    "ef_construction": 100,
+    "ef_search": 40
+   },
+   "recall": 0.9790000000000002,
+   "distance_computations": 533.59,
+   "memory_mb": 8.357636,
+   "build_s": 31.601673951838166,
+   "latency_ms_mean": 1.8468386904957395,
+   "latency_ms_p50": 1.7629713984206319,
+   "latency_ms_p95": 2.436140808276832
+  },
+  {
+   "dataset": "scifact",
+   "n": 5183,
+   "dim": 384,
+   "method": "hnsw",
+   "params": {
+    "M": 16,
+    "ef_construction": 100,
+    "ef_search": 80
+   },
+   "recall": 0.994,
+   "distance_computations": 874.0333333333333,
+   "memory_mb": 8.357636,
+   "build_s": 31.601673951838166,
+   "latency_ms_mean": 3.2248072085591653,
+   "latency_ms_p50": 3.1263319542631507,
+   "latency_ms_p95": 4.081422463059425
+  },
+  {
+   "dataset": "scifact",
+   "n": 5183,
+   "dim": 384,
+   "method": "hnsw",
+   "params": {
+    "M": 16,
+    "ef_construction": 100,
+    "ef_search": 160
+   },
+   "recall": 0.9986666666666667,
+   "distance_computations": 1401.72,
+   "memory_mb": 8.357636,
+   "build_s": 31.601673951838166,
+   "latency_ms_mean": 5.849031350420167,
+   "latency_ms_p50": 5.6969079887494445,
+   "latency_ms_p95": 6.981396034825594
+  },
+  {
+   "dataset": "scifact",
+   "n": 5183,
+   "dim": 384,
+   "method": "hnsw",
+   "params": {
+    "M": 16,
+    "ef_construction": 100,
+    "ef_search": 320
+   },
+   "recall": 1.0,
+   "distance_computations": 2163.4166666666665,
+   "memory_mb": 8.357636,
+   "build_s": 31.601673951838166,
+   "latency_ms_mean": 11.045868129003793,
+   "latency_ms_p50": 10.9128124313429,
+   "latency_ms_p95": 12.714742752723396
+  },
+  {
+   "dataset": "scifact",
+   "n": 5183,
+   "dim": 384,
+   "method": "hnsw",
+   "params": {
+    "M": 32,
+    "ef_construction": 100,
+    "ef_search": 10
+   },
+   "recall": 0.9083333333333333,
+   "distance_computations": 259.7133333333333,
+   "memory_mb": 8.428968,
+   "build_s": 33.92240823502652,
+   "latency_ms_mean": 0.8607108774594963,
+   "latency_ms_p50": 0.8045819122344255,
+   "latency_ms_p95": 1.3093180721625688
+  },
+  {
+   "dataset": "scifact",
+   "n": 5183,
+   "dim": 384,
+   "method": "hnsw",
+   "params": {
+    "M": 32,
+    "ef_construction": 100,
+    "ef_search": 20
+   },
+   "recall": 0.9640000000000002,
+   "distance_computations": 392.54333333333335,
+   "memory_mb": 8.428968,
+   "build_s": 33.92240823502652,
+   "latency_ms_mean": 1.2087824917398393,
+   "latency_ms_p50": 1.1568870395421982,
+   "latency_ms_p95": 1.6738707548938694
+  },
+  {
+   "dataset": "scifact",
+   "n": 5183,
+   "dim": 384,
+   "method": "hnsw",
+   "params": {
+    "M": 32,
+    "ef_construction": 100,
+    "ef_search": 40
+   },
+   "recall": 0.9830000000000001,
+   "distance_computations": 621.8766666666667,
+   "memory_mb": 8.428968,
+   "build_s": 33.92240823502652,
+   "latency_ms_mean": 1.9537505639406543,
+   "latency_ms_p50": 1.8783194245770574,
+   "latency_ms_p95": 2.594955137465149
+  },
+  {
+   "dataset": "scifact",
+   "n": 5183,
+   "dim": 384,
+   "method": "hnsw",
+   "params": {
+    "M": 32,
+    "ef_construction": 100,
+    "ef_search": 80
+   },
+   "recall": 0.9963333333333333,
+   "distance_computations": 1004.84,
+   "memory_mb": 8.428968,
+   "build_s": 33.92240823502652,
+   "latency_ms_mean": 3.8044582648823657,
+   "latency_ms_p50": 3.387971082702279,
+   "latency_ms_p95": 4.9282701103948074
+  },
+  {
+   "dataset": "scifact",
+   "n": 5183,
+   "dim": 384,
+   "method": "hnsw",
+   "params": {
+    "M": 32,
+    "ef_construction": 100,
+    "ef_search": 160
+   },
+   "recall": 0.999,
+   "distance_computations": 1577.1033333333332,
+   "memory_mb": 8.428968,
+   "build_s": 33.92240823502652,
+   "latency_ms_mean": 6.285957893511902,
+   "latency_ms_p50": 6.183807505294681,
+   "latency_ms_p95": 7.678463635966182
+  },
+  {
+   "dataset": "scifact",
+   "n": 5183,
+   "dim": 384,
+   "method": "hnsw",
+   "params": {
+    "M": 32,
+    "ef_construction": 100,
+    "ef_search": 320
+   },
+   "recall": 1.0,
+   "distance_computations": 2370.0233333333335,
+   "memory_mb": 8.428968,
+   "build_s": 33.92240823502652,
+   "latency_ms_mean": 11.354060230466226,
+   "latency_ms_p50": 11.198315070942044,
+   "latency_ms_p95": 13.179010769817978
+  },
+  {
+   "dataset": "newsgroups",
+   "n": 16279,
+   "dim": 384,
+   "method": "flat",
+   "params": {},
+   "recall": 1.0,
+   "distance_computations": 16279,
+   "memory_mb": 25.004544,
+   "build_s": 0.0,
+   "latency_ms_mean": 1.2974368501454592,
+   "latency_ms_p50": 1.2536850990727544,
+   "latency_ms_p95": 1.7179977963678539
+  },
+  {
+   "dataset": "newsgroups",
+   "n": 16279,
+   "dim": 384,
+   "method": "ivf",
+   "params": {
+    "n_lists": 510,
+    "n_probe": 1
+   },
+   "recall": 0.47059999999999996,
+   "distance_computations": 553.368,
+   "memory_mb": 25.918136,
+   "build_s": 1.4599109780974686,
+   "latency_ms_mean": 0.13211861019954085,
+   "latency_ms_p50": 0.11819042265415192,
+   "latency_ms_p95": 0.21032369695603823
+  },
+  {
+   "dataset": "newsgroups",
+   "n": 16279,
+   "dim": 384,
+   "method": "ivf",
+   "params": {
+    "n_lists": 510,
+    "n_probe": 2
+   },
+   "recall": 0.6246,
+   "distance_computations": 594.024,
+   "memory_mb": 25.918136,
+   "build_s": 1.4599109780974686,
+   "latency_ms_mean": 0.15822311863303185,
+   "latency_ms_p50": 0.14324800577014685,
+   "latency_ms_p95": 0.25449835229665024
+  },
+  {
+   "dataset": "newsgroups",
+   "n": 16279,
+   "dim": 384,
+   "method": "ivf",
+   "params": {
+    "n_lists": 510,
+    "n_probe": 4
+   },
+   "recall": 0.7605999999999999,
+   "distance_computations": 669.644,
+   "memory_mb": 25.918136,
+   "build_s": 1.4599109780974686,
+   "latency_ms_mean": 0.2088826042599976,
+   "latency_ms_p50": 0.19219599198549986,
+   "latency_ms_p95": 0.32374738948419685
+  },
+  {
+   "dataset": "newsgroups",
+   "n": 16279,
+   "dim": 384,
+   "method": "ivf",
+   "params": {
+    "n_lists": 510,
+    "n_probe": 8
+   },
+   "recall": 0.8602000000000001,
+   "distance_computations": 818.242,
+   "memory_mb": 25.918136,
+   "build_s": 1.4599109780974686,
+   "latency_ms_mean": 0.25526452576741576,
+   "latency_ms_p50": 0.23879797663539648,
+   "latency_ms_p95": 0.38381648482754804
+  },
+  {
+   "dataset": "newsgroups",
+   "n": 16279,
+   "dim": 384,
+   "method": "ivf",
+   "params": {
+    "n_lists": 510,
+    "n_probe": 16
+   },
+   "recall": 0.924,
+   "distance_computations": 1095.03,
+   "memory_mb": 25.918136,
+   "build_s": 1.4599109780974686,
+   "latency_ms_mean": 0.42680206755176187,
+   "latency_ms_p50": 0.3698699874803424,
+   "latency_ms_p95": 0.7198914187029
+  },
+  {
+   "dataset": "newsgroups",
+   "n": 16279,
+   "dim": 384,
+   "method": "ivf",
+   "params": {
+    "n_lists": 510,
+    "n_probe": 32
+   },
+   "recall": 0.9688000000000002,
+   "distance_computations": 1631.984,
+   "memory_mb": 25.918136,
+   "build_s": 1.4599109780974686,
+   "latency_ms_mean": 0.739360726904124,
+   "latency_ms_p50": 0.6108814850449562,
+   "latency_ms_p95": 1.33805883815512
+  },
+  {
+   "dataset": "newsgroups",
+   "n": 16279,
+   "dim": 384,
+   "method": "hnsw",
+   "params": {
+    "M": 8,
+    "ef_construction": 100,
+    "ef_search": 10
+   },
+   "recall": 0.7948,
+   "distance_computations": 173.264,
+   "memory_mb": 25.8303,
+   "build_s": 71.41196760884486,
+   "latency_ms_mean": 0.6460234322585166,
+   "latency_ms_p50": 0.612859963439405,
+   "latency_ms_p95": 0.8841832051984958
+  },
+  {
+   "dataset": "newsgroups",
+   "n": 16279,
+   "dim": 384,
+   "method": "hnsw",
+   "params": {
+    "M": 8,
+    "ef_construction": 100,
+    "ef_search": 20
+   },
+   "recall": 0.9034000000000001,
+   "distance_computations": 252.236,
+   "memory_mb": 25.8303,
+   "build_s": 71.41196760884486,
+   "latency_ms_mean": 0.9115457744337618,
+   "latency_ms_p50": 0.857812468893826,
+   "latency_ms_p95": 1.2163014500401912
+  },
+  {
+   "dataset": "newsgroups",
+   "n": 16279,
+   "dim": 384,
+   "method": "hnsw",
+   "params": {
+    "M": 8,
+    "ef_construction": 100,
+    "ef_search": 40
+   },
+   "recall": 0.9492,
+   "distance_computations": 389.48,
+   "memory_mb": 25.8303,
+   "build_s": 71.41196760884486,
+   "latency_ms_mean": 1.4320536172017455,
+   "latency_ms_p50": 1.374811981804669,
+   "latency_ms_p95": 1.8743037828244267
+  },
+  {
+   "dataset": "newsgroups",
+   "n": 16279,
+   "dim": 384,
+   "method": "hnsw",
+   "params": {
+    "M": 8,
+    "ef_construction": 100,
+    "ef_search": 80
+   },
+   "recall": 0.982,
+   "distance_computations": 633.264,
+   "memory_mb": 25.8303,
+   "build_s": 71.41196760884486,
+   "latency_ms_mean": 2.4619185561314225,
+   "latency_ms_p50": 2.377133001573384,
+   "latency_ms_p95": 2.9592584469355643
+  },
+  {
+   "dataset": "newsgroups",
+   "n": 16279,
+   "dim": 384,
+   "method": "hnsw",
+   "params": {
+    "M": 8,
+    "ef_construction": 100,
+    "ef_search": 160
+   },
+   "recall": 0.992,
+   "distance_computations": 1054.964,
+   "memory_mb": 25.8303,
+   "build_s": 71.41196760884486,
+   "latency_ms_mean": 4.449610695242882,
+   "latency_ms_p50": 4.382805433124304,
+   "latency_ms_p95": 5.167747556697577
+  },
+  {
+   "dataset": "newsgroups",
+   "n": 16279,
+   "dim": 384,
+   "method": "hnsw",
+   "params": {
+    "M": 8,
+    "ef_construction": 100,
+    "ef_search": 320
+   },
+   "recall": 0.9972000000000001,
+   "distance_computations": 1774.426,
+   "memory_mb": 25.8303,
+   "build_s": 71.41196760884486,
+   "latency_ms_mean": 8.420740426983684,
+   "latency_ms_p50": 8.428086992353201,
+   "latency_ms_p95": 9.309484879486261
+  },
+  {
+   "dataset": "newsgroups",
+   "n": 16279,
+   "dim": 384,
+   "method": "hnsw",
+   "params": {
+    "M": 16,
+    "ef_construction": 100,
+    "ef_search": 10
+   },
+   "recall": 0.8758,
+   "distance_computations": 263.754,
+   "memory_mb": 26.352616,
+   "build_s": 112.05764485080726,
+   "latency_ms_mean": 0.8436338151805103,
+   "latency_ms_p50": 0.8007605792954564,
+   "latency_ms_p95": 1.1696060770191243
+  },
+  {
+   "dataset": "newsgroups",
+   "n": 16279,
+   "dim": 384,
+   "method": "hnsw",
+   "params": {
+    "M": 16,
+    "ef_construction": 100,
+    "ef_search": 20
+   },
+   "recall": 0.9476,
+   "distance_computations": 390.46,
+   "memory_mb": 26.352616,
+   "build_s": 112.05764485080726,
+   "latency_ms_mean": 1.241219060961157,
+   "latency_ms_p50": 1.1763509828597307,
+   "latency_ms_p95": 1.6986250178888438
+  },
+  {
+   "dataset": "newsgroups",
+   "n": 16279,
+   "dim": 384,
+   "method": "hnsw",
+   "params": {
+    "M": 16,
+    "ef_construction": 100,
+    "ef_search": 40
+   },
+   "recall": 0.9842000000000001,
+   "distance_computations": 613.938,
+   "memory_mb": 26.352616,
+   "build_s": 112.05764485080726,
+   "latency_ms_mean": 2.008618352469057,
+   "latency_ms_p50": 1.9253650680184364,
+   "latency_ms_p95": 2.7159693418070665
+  },
+  {
+   "dataset": "newsgroups",
+   "n": 16279,
+   "dim": 384,
+   "method": "hnsw",
+   "params": {
+    "M": 16,
+    "ef_construction": 100,
+    "ef_search": 80
+   },
+   "recall": 0.9932000000000001,
+   "distance_computations": 995.978,
+   "memory_mb": 26.352616,
+   "build_s": 112.05764485080726,
+   "latency_ms_mean": 3.4465834950096905,
+   "latency_ms_p50": 3.338136593811214,
+   "latency_ms_p95": 4.318436293397096
+  },
+  {
+   "dataset": "newsgroups",
+   "n": 16279,
+   "dim": 384,
+   "method": "hnsw",
+   "params": {
+    "M": 16,
+    "ef_construction": 100,
+    "ef_search": 160
+   },
+   "recall": 0.9972,
+   "distance_computations": 1630.202,
+   "memory_mb": 26.352616,
+   "build_s": 112.05764485080726,
+   "latency_ms_mean": 6.191521302331239,
+   "latency_ms_p50": 6.111721391789615,
+   "latency_ms_p95": 7.535137119702993
+  },
+  {
+   "dataset": "newsgroups",
+   "n": 16279,
+   "dim": 384,
+   "method": "hnsw",
+   "params": {
+    "M": 16,
+    "ef_construction": 100,
+    "ef_search": 320
+   },
+   "recall": 0.999,
+   "distance_computations": 2664.238,
+   "memory_mb": 26.352616,
+   "build_s": 112.05764485080726,
+   "latency_ms_mean": 11.872860604897141,
+   "latency_ms_p50": 11.699389899149537,
+   "latency_ms_p95": 14.121032087132333
+  },
+  {
+   "dataset": "newsgroups",
+   "n": 16279,
+   "dim": 384,
+   "method": "hnsw",
+   "params": {
+    "M": 32,
+    "ef_construction": 100,
+    "ef_search": 10
+   },
+   "recall": 0.9038,
+   "distance_computations": 326.074,
+   "memory_mb": 26.70588,
+   "build_s": 116.27592659695074,
+   "latency_ms_mean": 0.9209602400660515,
+   "latency_ms_p50": 0.8677160367369652,
+   "latency_ms_p95": 1.3681939337402582
+  },
+  {
+   "dataset": "newsgroups",
+   "n": 16279,
+   "dim": 384,
+   "method": "hnsw",
+   "params": {
+    "M": 32,
+    "ef_construction": 100,
+    "ef_search": 20
+   },
+   "recall": 0.964,
+   "distance_computations": 484.622,
+   "memory_mb": 26.70588,
+   "build_s": 116.27592659695074,
+   "latency_ms_mean": 1.3735796702094376,
+   "latency_ms_p50": 1.29919801838696,
+   "latency_ms_p95": 1.9265350070781992
+  },
+  {
+   "dataset": "newsgroups",
+   "n": 16279,
+   "dim": 384,
+   "method": "hnsw",
+   "params": {
+    "M": 32,
+    "ef_construction": 100,
+    "ef_search": 40
+   },
+   "recall": 0.9874,
+   "distance_computations": 761.922,
+   "memory_mb": 26.70588,
+   "build_s": 116.27592659695074,
+   "latency_ms_mean": 2.160915371030569,
+   "latency_ms_p50": 2.067044028081,
+   "latency_ms_p95": 2.9110796866007145
+  },
+  {
+   "dataset": "newsgroups",
+   "n": 16279,
+   "dim": 384,
+   "method": "hnsw",
+   "params": {
+    "M": 32,
+    "ef_construction": 100,
+    "ef_search": 80
+   },
+   "recall": 0.995,
+   "distance_computations": 1230.752,
+   "memory_mb": 26.70588,
+   "build_s": 116.27592659695074,
+   "latency_ms_mean": 3.775015238672495,
+   "latency_ms_p50": 3.672068938612938,
+   "latency_ms_p95": 4.864511173218487
+  },
+  {
+   "dataset": "newsgroups",
+   "n": 16279,
+   "dim": 384,
+   "method": "hnsw",
+   "params": {
+    "M": 32,
+    "ef_construction": 100,
+    "ef_search": 160
+   },
+   "recall": 0.9977999999999999,
+   "distance_computations": 1988.39,
+   "memory_mb": 26.70588,
+   "build_s": 116.27592659695074,
+   "latency_ms_mean": 6.675647542346269,
+   "latency_ms_p50": 6.653268472291529,
+   "latency_ms_p95": 7.989597681444137
+  },
+  {
+   "dataset": "newsgroups",
+   "n": 16279,
+   "dim": 384,
+   "method": "hnsw",
+   "params": {
+    "M": 32,
+    "ef_construction": 100,
+    "ef_search": 320
+   },
+   "recall": 0.999,
+   "distance_computations": 3185.028,
+   "memory_mb": 26.70588,
+   "build_s": 116.27592659695074,
+   "latency_ms_mean": 12.756067876238376,
+   "latency_ms_p50": 12.497288640588522,
+   "latency_ms_p95": 16.094072780106217
+  }
+ ],
+ "graphs": {
+  "scifact": {
+   "layers": [
+    5183,
+    315,
+    25
+   ],
+   "degree": {
+    "mean": 18.425043411151844,
+    "max": 32,
+    "min": 4
+   }
+  },
+  "newsgroups": {
+   "layers": [
+    16279,
+    1018,
+    83,
+    5,
+    1
+   ],
+   "degree": {
+    "mean": 19.80539345168622,
+    "max": 32,
+    "min": 3
+   }
+  }
+ },
+ "minutes": 8.4
+}

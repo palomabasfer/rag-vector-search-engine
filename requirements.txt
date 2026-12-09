@@ -1,4 +1,12 @@
-numpy>=1.24.0
-pandas>=2.0.0
-scikit-learn>=1.3.0
-pytest>=7.4.0
+# Runtime dependencies. The package metadata in pyproject.toml is the source of truth;
+# this file exists for tools that look for it. `pip install -e ".[neural,app]"` is preferred.
+numpy>=1.24,<2
+scipy>=1.10
+scikit-learn>=1.3
+pandas>=2.0
+matplotlib>=3.7
+pyyaml>=6
+sentence-transformers>=3,<4
+transformers>=4.40,<5
+fastapi>=0.110
+uvicorn>=0.29

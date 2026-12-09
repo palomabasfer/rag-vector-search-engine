@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rag-vector-search-engine"
+version = "2.0.0"
+description = "Vector search from scratch: HNSW, IVF, BM25 and hybrid retrieval, benchmarked on real data"
+authors = [{ name = "Paloma Bas Fernández" }]
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+dependencies = [
+    "numpy>=1.23",
+    "numpy<2; sys_platform == 'darwin' and platform_machine == 'x86_64'",
+    "scipy>=1.9",
+    "scikit-learn>=1.2",
+    "pandas>=1.5",
+    "matplotlib>=3.6",
+    "pyyaml>=6",
+]
+
+[project.optional-dependencies]
+# Neural embeddings (all-MiniLM-L6-v2). Without it the engine falls back to LSA embeddings.
+neural = ["sentence-transformers>=3", "transformers>=4.40,<5"]
+app = ["fastapi>=0.110", "uvicorn>=0.27"]
+dev = ["fastapi>=0.110", "uvicorn>=0.27", "httpx>=0.25", "pytest>=7", "pytest-cov>=4", "ruff>=0.4"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+rag_vector_engine = ["app/static/*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B905", "UP007", "UP045"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
