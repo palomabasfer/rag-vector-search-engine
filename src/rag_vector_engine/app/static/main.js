@@ -26,7 +26,7 @@ function route() {
 
 function initTheme() {
   const saved = localStorage.getItem("vectorlens-theme");
-  document.documentElement.dataset.theme = saved || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+  document.documentElement.dataset.theme = saved || "dark";
   $("#theme").addEventListener("click", () => {
     const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = next;

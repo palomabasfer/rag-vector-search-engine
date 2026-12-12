@@ -122,7 +122,7 @@ function tradeoff(ann) {
     for (const method of ["hnsw", "ivf"]) {
       const keys = [...new Set(rows.filter((r) => r.method === method).map(keyOf))];
       keys.forEach((key, i) => series.push({
-        id: method + key, name: `${method.toUpperCase()} ${key}`, color: method === "hnsw" ? ["#7aa2ff", "#b794f6", "#e879f9"][i % 3] : "#f5a524", dash: method === "ivf" ? "5 4" : "",
+        id: method + key, name: `${method.toUpperCase()} ${key}`, color: method === "hnsw" ? [cssVar("--s1"), cssVar("--s2"), cssVar("--s3")][i % 3] : cssVar("--s4"), dash: method === "ivf" ? "5 4" : "",
         points: rows.filter((r) => r.method === method && keyOf(r) === key).map((r) => ({ x: r.distance_computations, y: r.recall })).sort((a, b) => a.x - b.x),
       }));
     }
@@ -156,9 +156,9 @@ function scalingSection(scaling) {
     seg.replaceChildren(...[["work", "Distance computations"], ["time", "Latency"]].map(([k, label]) => h("button", { "aria-pressed": String(mode === k), onClick: () => { mode = k; draw(); } }, label)));
     const efs = [...new Set(scaling.records.map((r) => r.ef_search))];
     const pick = (r) => (mode === "work" ? r.distance_computations : r.latency_ms_p50);
-    const series = efs.map((ef, i) => ({ id: "ef" + ef, name: `HNSW ef=${ef}`, color: ["#7aa2ff", "#b794f6"][i % 2], points: scaling.records.filter((r) => r.ef_search === ef).map((r) => ({ x: r.n, y: pick(r) })) }));
+    const series = efs.map((ef, i) => ({ id: "ef" + ef, name: `HNSW ef=${ef}`, color: [cssVar("--s1"), cssVar("--s2")][i % 2], points: scaling.records.filter((r) => r.ef_search === ef).map((r) => ({ x: r.n, y: pick(r) })) }));
     const first = scaling.records.filter((r) => r.ef_search === efs[0]);
-    series.push({ id: "scan", name: mode === "work" ? "Exact scan" : "Exact scan (NumPy)", color: "#8a97a8", dash: "5 4", points: first.map((r) => ({ x: r.n, y: mode === "work" ? r.n : r.flat_latency_ms_mean })) });
+    series.push({ id: "scan", name: mode === "work" ? "Exact scan" : "Exact scan (NumPy)", color: cssVar("--s0"), dash: "5 4", points: first.map((r) => ({ x: r.n, y: mode === "work" ? r.n : r.flat_latency_ms_mean })) });
     const ys = series.flatMap((x) => x.points.map((p) => p.y));
     const ylo = Math.pow(10, Math.floor(Math.log10(Math.min(...ys)))), yhi = Math.pow(10, Math.ceil(Math.log10(Math.max(...ys))));
     const xs = scaling.records.map((r) => r.n);

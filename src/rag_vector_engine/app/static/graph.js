@@ -2,7 +2,7 @@
 "use strict";
 
 const GraphState = { text: "", example: null, ef: 20 };
-const LAYER_COLOURS = ["#8a97a8", "#7aa2ff", "#b794f6", "#f5a524", "#fb7185"];
+const layerColour = (layer) => cssVar("--s" + [0, 1, 2, 4, 3][Math.min(layer, 4)]);
 
 function renderGraph(root) {
   const input = h("input", { class: "field", type: "text", placeholder: "Type a query and watch the graph search for it…", "aria-label": "Query", value: GraphState.text });
@@ -38,7 +38,7 @@ function renderGraph(root) {
       state.background.points.forEach((p, i) => {
         const [x, y] = px(p), lv = state.background.levels[i];
         ctx.globalAlpha = lv > 0 ? 0.75 : 0.28;
-        ctx.fillStyle = lv > 0 ? LAYER_COLOURS[Math.min(lv, 4)] : faint;
+        ctx.fillStyle = lv > 0 ? layerColour(lv) : faint;
         ctx.beginPath(); ctx.arc(x, y, lv > 0 ? 2.4 + lv * 0.5 : 1.5, 0, 7); ctx.fill();
       });
       ctx.globalAlpha = 1;
@@ -53,7 +53,7 @@ function renderGraph(root) {
     for (let i = 0; i < Math.min(upto, d.steps.length); i++) {
       const [layer, node] = d.steps[i], a = pts[node];
       if (!a) continue;
-      ctx.strokeStyle = LAYER_COLOURS[Math.min(layer, 4)]; ctx.globalAlpha = layer > 0 ? 0.55 : 0.2;
+      ctx.strokeStyle = layerColour(layer); ctx.globalAlpha = layer > 0 ? 0.55 : 0.2;
       for (const to of out[layer + ":" + node] || []) {
         const b = pts[to]; if (!b) continue;
         const [x1, y1] = px(a), [x2, y2] = px(b);
@@ -67,8 +67,8 @@ function renderGraph(root) {
     for (let i = 0; i < Math.min(upto, d.steps.length); i++) {
       const [layer, node] = d.steps[i], p = pts[node]; if (!p) continue;
       const [x, y] = px(p);
-      if (layer > 0 && last && last.layer === layer) { ctx.strokeStyle = LAYER_COLOURS[Math.min(layer, 4)]; ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(x, y); ctx.stroke(); }
-      ctx.fillStyle = LAYER_COLOURS[Math.min(layer, 4)]; ctx.globalAlpha = layer > 0 ? 1 : 0.85;
+      if (layer > 0 && last && last.layer === layer) { ctx.strokeStyle = layerColour(layer); ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(x, y); ctx.stroke(); }
+      ctx.fillStyle = layerColour(layer); ctx.globalAlpha = layer > 0 ? 1 : 0.85;
       ctx.beginPath(); ctx.arc(x, y, layer > 0 ? 4.4 : 2.6, 0, 7); ctx.fill();
       last = { x, y, layer };
     }
@@ -95,7 +95,7 @@ function renderGraph(root) {
       h("div", { class: "kv" }, "Recall@10 vs exact", h("b", { class: "num" }, (d.recall * 100).toFixed(0) + "%")),
       h("div", { class: "kv" }, "Distance computations", h("b", { class: "num" }, `${d.distance_computations} of ${status.documents.toLocaleString()}`)),
       h("div", { class: "kv" }, "Nodes expanded", h("b", { class: "num" }, `${shown} / ${d.steps.length}`)),
-      ...Object.keys(counts).map(Number).sort((a, b) => b - a).map((layer) => h("div", { class: "kv" }, h("span", { style: { display: "inline-flex", gap: "8px", alignItems: "center" } }, h("i", { class: "swatch", style: { background: LAYER_COLOURS[Math.min(layer, 4)] } }), layer === 0 ? "Layer 0 (all points)" : `Layer ${layer}`), h("b", { class: "num" }, counts[layer]))));
+      ...Object.keys(counts).map(Number).sort((a, b) => b - a).map((layer) => h("div", { class: "kv" }, h("span", { style: { display: "inline-flex", gap: "8px", alignItems: "center" } }, h("i", { class: "swatch", style: { background: layerColour(layer) } }), layer === 0 ? "Layer 0 (all points)" : `Layer ${layer}`), h("b", { class: "num" }, counts[layer]))));
   }
 
   function play() {
@@ -154,7 +154,7 @@ function renderGraph(root) {
     h("p", { class: "lede", style: { marginBottom: "20px" } }, "The query enters at the diamond in the sparsest layer, hops greedily towards its neighbourhood, drops a layer and repeats. Green dots are what HNSW returned; white rings are the true nearest neighbours."),
     h("div", { class: "searchbar" }, input, h("button", { class: "btn primary", onClick: run }, "Search")), examples,
     h("div", { class: "graphwrap" }, h("div", {}, box,
-      h("div", { class: "legend-key" }, h("span", {}, h("i", { style: { background: "#8a97a8" } }), "layer 0"), h("span", {}, h("i", { style: { background: "#7aa2ff" } }), "layer 1"), h("span", {}, h("i", { style: { background: "#b794f6" } }), "layer 2+"), h("span", {}, h("i", { style: { background: "var(--hybrid)" } }), "HNSW result"), h("span", {}, h("i", { class: "ring" }), "exact top 10"), h("span", {}, "◆ entry point"))), side));
+      h("div", { class: "legend-key" }, h("span", {}, h("i", { style: { background: "var(--s0)" } }), "layer 0"), h("span", {}, h("i", { style: { background: "var(--s1)" } }), "layer 1"), h("span", {}, h("i", { style: { background: "var(--s2)" } }), "layer 2+"), h("span", {}, h("i", { style: { background: "var(--hybrid)" } }), "HNSW result"), h("span", {}, h("i", { class: "ring" }), "exact top 10"), h("span", {}, "◆ entry point"))), side));
   engine().then(() => examples.replaceChildren(...App.examples.slice(0, 6).map((ex) => h("button", { class: "chip", type: "button", title: ex.text, onClick: () => { input.value = ex.text; GraphState.example = ex.id; run(); } }, h("span", { class: "t" }, ex.text))))).catch((e) => examples.replaceChildren(h("span", { class: "muted" }, e.message)));
   resize();
   if (GraphState.text) run();

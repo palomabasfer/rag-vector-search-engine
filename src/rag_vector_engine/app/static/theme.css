@@ -1,0 +1,25 @@
+/* This app's own look: fonts, palette and layout on top of the structural rules in style.css. */
+@font-face { font-family: "JetBrains Mono"; font-weight: 400; font-display: swap; src: url("fonts/jetbrains-mono-400.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 700; font-display: swap; src: url("fonts/jetbrains-mono-700.woff2") format("woff2"); }
+:root { --bg: #060a06; --bg-2: #0a100a; --surface: #0b120b; --surface-2: #101a10; --line: #24402a; --line-soft: #19301e; --text: #c9f2cc; --muted: #83ad89; --faint: #557a5c; --accent: #4ade5f; --accent-2: #ffc45c; --ink-on-accent: #03140a; --grid: rgba(74,222,95,.11); --glow: rgba(74,222,95,.14); --shadow: none; --bm25: #c98a1b; --dense: #3b96d6; --hnsw: #35a84a; --hybrid: #c163c9; --prf: #e0645a; --s1: #3b96d6; --s2: #c163c9; --s3: #e0645a; --s4: #c98a1b; --s0: #83ad89; --font: "JetBrains Mono", Menlo, monospace; --head: "JetBrains Mono", Menlo, monospace; --mono: "JetBrains Mono", Menlo, monospace; color-scheme: dark; }
+:root[data-theme="light"] { --bg: #f3f5ec; --bg-2: #e8ecdd; --surface: #fbfcf6; --surface-2: #eceFe0; --line: #bcc6a8; --line-soft: #d5dcc4; --text: #14210f; --muted: #4c5c42; --faint: #7a8a6e; --accent: #1f6f2a; --accent-2: #8a5a00; --ink-on-accent: #ffffff; --grid: rgba(76,92,66,.18); --glow: rgba(31,111,42,.10); --shadow: none; --bm25: #9a6400; --dense: #1566a8; --hnsw: #22782f; --hybrid: #8e2f99; --prf: #b8352c; --s1: #1566a8; --s2: #8e2f99; --s3: #b8352c; --s4: #9a6400; --s0: #6a7a60; color-scheme: light; }
+h1, h2, h3 { font-family: var(--head); }
+:root { --radius: 0px; --radius-sm: 0px; }
+body { font-size: 13.5px; background-image: repeating-linear-gradient(0deg, rgba(74,222,95,.022) 0 1px, transparent 1px 3px); background-repeat: repeat; }
+*, *::before, *::after { border-radius: 0 !important; }
+.topbar { background: var(--bg); backdrop-filter: none; border-bottom: 1px dashed var(--line); }
+.brand span::before { content: "~/"; color: var(--faint); } .brand span::after { content: "$"; color: var(--accent); margin-left: 6px; animation: blink 1.1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.brand svg { display: none; }
+.tabs { justify-content: flex-end; }
+.tabs a { padding: 5px 8px; font-weight: 400; } .tabs a::before { content: "["; color: var(--faint); } .tabs a::after { content: "]"; color: var(--faint); }
+.tabs a.active { background: var(--accent); color: var(--ink-on-accent); box-shadow: none; } .tabs a.active::before, .tabs a.active::after { color: var(--ink-on-accent); }
+.card { border: 1px dashed var(--line); box-shadow: none; }
+h1, h2, h3 { letter-spacing: -.01em; } h1 { font-size: clamp(26px, 3.4vw, 40px); }
+h2::before { content: "## "; color: var(--faint); } h3::before { content: "> "; color: var(--accent); }
+.eyebrow { text-transform: none; letter-spacing: 0; color: var(--accent-2); } .eyebrow::before { content: "// "; }
+.hero h1 .grad { background: none; color: var(--accent); text-shadow: 0 0 18px var(--glow); }
+.kpi::after { display: none; } .kpi .value { color: var(--accent); }
+.kpi .label::before { content: "$ "; color: var(--faint); }
+.btn { border-style: solid; } .btn::before { content: "›"; }
+.btn.primary { box-shadow: 4px 4px 0 var(--line); }

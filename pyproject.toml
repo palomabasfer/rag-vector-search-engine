@@ -30,7 +30,7 @@ dev = ["fastapi>=0.110", "uvicorn>=0.27", "httpx>=0.25", "pytest>=7", "pytest-co
 where = ["src"]
 
 [tool.setuptools.package-data]
-rag_vector_engine = ["app/static/*"]
+rag_vector_engine = ["app/static/*", "app/static/fonts/*"]
 
 [tool.ruff]
 line-length = 100
